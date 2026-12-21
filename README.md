@@ -1,2 +1,2 @@
 # rust-web-server
-A web server written in Rust by hand with help from the official rust book and documentation
+A simple web server build by hand in Rust using only the rust book documentention.
