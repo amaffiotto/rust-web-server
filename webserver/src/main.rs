@@ -13,14 +13,14 @@ fn main() {
 
 fn read_connection(mut stream: TcpStream){
     let buffer_reader = BufReader::new(&stream);
-    let http_request: Vec<_> = buffer_reader
-        .lines()
-        .map(|result| result.unwrap())
-        .take_while(|line| !line.is_empty())
-        .collect();
+    let http_request = buffer_reader.lines().next().unwrap().unwrap();
 
-    let status_line = "HTTP/1.1 200 OK";
-    let content = fs::read_to_string("htdocs/index.html").unwrap();
+    let (status_line, filename) = if http_request == "GET / HTTP/1.1" {
+        ("HTTP/1.1 200 OK", "htdocs/index.html")
+    } else {
+        ("HTTP/1.1 404 NOT FOUND", "htdocs/404.html")
+    };
+    let content = fs::read_to_string(filename).unwrap();
     let length = content.len();
 
     let respone = format!("{status_line}\r\nContent-Length: {length}\r\n\r\n{content}"); 
